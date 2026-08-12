@@ -1,0 +1,29 @@
+{
+  "name": "tarjimon-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tarjimon API server — Xitoy <-> O'zbek real-time chat",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "migrate": "node-pg-migrate -m db",
+    "migrate:up": "node-pg-migrate up -m db",
+    "migrate:down": "node-pg-migrate down -m db",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "fastify": "^5.2.1",
+    "ioredis": "^5.4.2",
+    "jsonwebtoken": "^9.0.2",
+    "node-pg-migrate": "^7.9.0",
+    "pg": "^8.13.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "pino-pretty": "^13.0.0"
+  }
+}
